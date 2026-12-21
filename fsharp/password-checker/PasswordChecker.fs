@@ -2,6 +2,8 @@ module PasswordChecker
 
 open System
 
+(* original password checker exercise - not to be confused with improved password checker*)
+
 type PasswordError =
     | LessThan12Characters
     | MissingUppercaseLetter
