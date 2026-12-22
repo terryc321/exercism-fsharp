@@ -1,28 +1,678 @@
   (* common lisp generated code for diamond puzzle *) 
 let dict = Dictionary<char, string>()
-let _ = dict.Add( 'A' , "A\n")
-let _ = dict.Add( 'B' , " A \nB B\n A \n")
-let _ = dict.Add( 'C' , "  A  \n B B \nC   C\n B B \n  A  \n")
-let _ = dict.Add( 'D' , "   A   \n  B B  \n C   C \nD     D\n C   C \n  B B  \n   A   \n")
-let _ = dict.Add( 'E' , "    A    \n   B B   \n  C   C  \n D     D \nE       E\n D     D \n  C   C  \n   B B   \n    A    \n")
-let _ = dict.Add( 'F' , "     A     \n    B B    \n   C   C   \n  D     D  \n E       E \nF         F\n E       E \n  D     D  \n   C   C   \n    B B    \n     A     \n")
-let _ = dict.Add( 'G' , "      A      \n     B B     \n    C   C    \n   D     D   \n  E       E  \n F         F \nG           G\n F         F \n  E       E  \n   D     D   \n    C   C    \n     B B     \n      A      \n")
-let _ = dict.Add( 'H' , "       A       \n      B B      \n     C   C     \n    D     D    \n   E       E   \n  F         F  \n G           G \nH             H\n G           G \n  F         F  \n   E       E   \n    D     D    \n     C   C     \n      B B      \n       A       \n")
-let _ = dict.Add( 'I' , "        A        \n       B B       \n      C   C      \n     D     D     \n    E       E    \n   F         F   \n  G           G  \n H             H \nI               I\n H             H \n  G           G  \n   F         F   \n    E       E    \n     D     D     \n      C   C      \n       B B       \n        A        \n")
-let _ = dict.Add( 'J' , "         A         \n        B B        \n       C   C       \n      D     D      \n     E       E     \n    F         F    \n   G           G   \n  H             H  \n I               I \nJ                 J\n I               I \n  H             H  \n   G           G   \n    F         F    \n     E       E     \n      D     D      \n       C   C       \n        B B        \n         A         \n")
-let _ = dict.Add( 'K' , "          A          \n         B B         \n        C   C        \n       D     D       \n      E       E      \n     F         F     \n    G           G    \n   H             H   \n  I               I  \n J                 J \nK                   K\n J                 J \n  I               I  \n   H             H   \n    G           G    \n     F         F     \n      E       E      \n       D     D       \n        C   C        \n         B B         \n          A          \n")
-let _ = dict.Add( 'L' , "           A           \n          B B          \n         C   C         \n        D     D        \n       E       E       \n      F         F      \n     G           G     \n    H             H    \n   I               I   \n  J                 J  \n K                   K \nL                     L\n K                   K \n  J                 J  \n   I               I   \n    H             H    \n     G           G     \n      F         F      \n       E       E       \n        D     D        \n         C   C         \n          B B          \n           A           \n")
-let _ = dict.Add( 'M' , "            A            \n           B B           \n          C   C          \n         D     D         \n        E       E        \n       F         F       \n      G           G      \n     H             H     \n    I               I    \n   J                 J   \n  K                   K  \n L                     L \nM                       M\n L                     L \n  K                   K  \n   J                 J   \n    I               I    \n     H             H     \n      G           G      \n       F         F       \n        E       E        \n         D     D         \n          C   C          \n           B B           \n            A            \n")
-let _ = dict.Add( 'N' , "             A             \n            B B            \n           C   C           \n          D     D          \n         E       E         \n        F         F        \n       G           G       \n      H             H      \n     I               I     \n    J                 J    \n   K                   K   \n  L                     L  \n M                       M \nN                         N\n M                       M \n  L                     L  \n   K                   K   \n    J                 J    \n     I               I     \n      H             H      \n       G           G       \n        F         F        \n         E       E         \n          D     D          \n           C   C           \n            B B            \n             A             \n")
-let _ = dict.Add( 'O' , "              A              \n             B B             \n            C   C            \n           D     D           \n          E       E          \n         F         F         \n        G           G        \n       H             H       \n      I               I      \n     J                 J     \n    K                   K    \n   L                     L   \n  M                       M  \n N                         N \nO                           O\n N                         N \n  M                       M  \n   L                     L   \n    K                   K    \n     J                 J     \n      I               I      \n       H             H       \n        G           G        \n         F         F         \n          E       E          \n           D     D           \n            C   C            \n             B B             \n              A              \n")
-let _ = dict.Add( 'P' , "               A               \n              B B              \n             C   C             \n            D     D            \n           E       E           \n          F         F          \n         G           G         \n        H             H        \n       I               I       \n      J                 J      \n     K                   K     \n    L                     L    \n   M                       M   \n  N                         N  \n O                           O \nP                             P\n O                           O \n  N                         N  \n   M                       M   \n    L                     L    \n     K                   K     \n      J                 J      \n       I               I       \n        H             H        \n         G           G         \n          F         F          \n           E       E           \n            D     D            \n             C   C             \n              B B              \n               A               \n")
-let _ = dict.Add( 'Q' , "                A                \n               B B               \n              C   C              \n             D     D             \n            E       E            \n           F         F           \n          G           G          \n         H             H         \n        I               I        \n       J                 J       \n      K                   K      \n     L                     L     \n    M                       M    \n   N                         N   \n  O                           O  \n P                             P \nQ                               Q\n P                             P \n  O                           O  \n   N                         N   \n    M                       M    \n     L                     L     \n      K                   K      \n       J                 J       \n        I               I        \n         H             H         \n          G           G          \n           F         F           \n            E       E            \n             D     D             \n              C   C              \n               B B               \n                A                \n")
-let _ = dict.Add( 'R' , "                 A                 \n                B B                \n               C   C               \n              D     D              \n             E       E             \n            F         F            \n           G           G           \n          H             H          \n         I               I         \n        J                 J        \n       K                   K       \n      L                     L      \n     M                       M     \n    N                         N    \n   O                           O   \n  P                             P  \n Q                               Q \nR                                 R\n Q                               Q \n  P                             P  \n   O                           O   \n    N                         N    \n     M                       M     \n      L                     L      \n       K                   K       \n        J                 J        \n         I               I         \n          H             H          \n           G           G           \n            F         F            \n             E       E             \n              D     D              \n               C   C               \n                B B                \n                 A                 \n")
-let _ = dict.Add( 'S' , "                  A                  \n                 B B                 \n                C   C                \n               D     D               \n              E       E              \n             F         F             \n            G           G            \n           H             H           \n          I               I          \n         J                 J         \n        K                   K        \n       L                     L       \n      M                       M      \n     N                         N     \n    O                           O    \n   P                             P   \n  Q                               Q  \n R                                 R \nS                                   S\n R                                 R \n  Q                               Q  \n   P                             P   \n    O                           O    \n     N                         N     \n      M                       M      \n       L                     L       \n        K                   K        \n         J                 J         \n          I               I          \n           H             H           \n            G           G            \n             F         F             \n              E       E              \n               D     D               \n                C   C                \n                 B B                 \n                  A                  \n")
-let _ = dict.Add( 'T' , "                   A                   \n                  B B                  \n                 C   C                 \n                D     D                \n               E       E               \n              F         F              \n             G           G             \n            H             H            \n           I               I           \n          J                 J          \n         K                   K         \n        L                     L        \n       M                       M       \n      N                         N      \n     O                           O     \n    P                             P    \n   Q                               Q   \n  R                                 R  \n S                                   S \nT                                     T\n S                                   S \n  R                                 R  \n   Q                               Q   \n    P                             P    \n     O                           O     \n      N                         N      \n       M                       M       \n        L                     L        \n         K                   K         \n          J                 J          \n           I               I           \n            H             H            \n             G           G             \n              F         F              \n               E       E               \n                D     D                \n                 C   C                 \n                  B B                  \n                   A                   \n")
-let _ = dict.Add( 'U' , "                    A                    \n                   B B                   \n                  C   C                  \n                 D     D                 \n                E       E                \n               F         F               \n              G           G              \n             H             H             \n            I               I            \n           J                 J           \n          K                   K          \n         L                     L         \n        M                       M        \n       N                         N       \n      O                           O      \n     P                             P     \n    Q                               Q    \n   R                                 R   \n  S                                   S  \n T                                     T \nU                                       U\n T                                     T \n  S                                   S  \n   R                                 R   \n    Q                               Q    \n     P                             P     \n      O                           O      \n       N                         N       \n        M                       M        \n         L                     L         \n          K                   K          \n           J                 J           \n            I               I            \n             H             H             \n              G           G              \n               F         F               \n                E       E                \n                 D     D                 \n                  C   C                  \n                   B B                   \n                    A                    \n")
-let _ = dict.Add( 'V' , "                     A                     \n                    B B                    \n                   C   C                   \n                  D     D                  \n                 E       E                 \n                F         F                \n               G           G               \n              H             H              \n             I               I             \n            J                 J            \n           K                   K           \n          L                     L          \n         M                       M         \n        N                         N        \n       O                           O       \n      P                             P      \n     Q                               Q     \n    R                                 R    \n   S                                   S   \n  T                                     T  \n U                                       U \nV                                         V\n U                                       U \n  T                                     T  \n   S                                   S   \n    R                                 R    \n     Q                               Q     \n      P                             P      \n       O                           O       \n        N                         N        \n         M                       M         \n          L                     L          \n           K                   K           \n            J                 J            \n             I               I             \n              H             H              \n               G           G               \n                F         F                \n                 E       E                 \n                  D     D                  \n                   C   C                   \n                    B B                    \n                     A                     \n")
-let _ = dict.Add( 'W' , "                      A                      \n                     B B                     \n                    C   C                    \n                   D     D                   \n                  E       E                  \n                 F         F                 \n                G           G                \n               H             H               \n              I               I              \n             J                 J             \n            K                   K            \n           L                     L           \n          M                       M          \n         N                         N         \n        O                           O        \n       P                             P       \n      Q                               Q      \n     R                                 R     \n    S                                   S    \n   T                                     T   \n  U                                       U  \n V                                         V \nW                                           W\n V                                         V \n  U                                       U  \n   T                                     T   \n    S                                   S    \n     R                                 R     \n      Q                               Q      \n       P                             P       \n        O                           O        \n         N                         N         \n          M                       M          \n           L                     L           \n            K                   K            \n             J                 J             \n              I               I              \n               H             H               \n                G           G                \n                 F         F                 \n                  E       E                  \n                   D     D                   \n                    C   C                    \n                     B B                     \n                      A                      \n")
-let _ = dict.Add( 'X' , "                       A                       \n                      B B                      \n                     C   C                     \n                    D     D                    \n                   E       E                   \n                  F         F                  \n                 G           G                 \n                H             H                \n               I               I               \n              J                 J              \n             K                   K             \n            L                     L            \n           M                       M           \n          N                         N          \n         O                           O         \n        P                             P        \n       Q                               Q       \n      R                                 R      \n     S                                   S     \n    T                                     T    \n   U                                       U   \n  V                                         V  \n W                                           W \nX                                             X\n W                                           W \n  V                                         V  \n   U                                       U   \n    T                                     T    \n     S                                   S     \n      R                                 R      \n       Q                               Q       \n        P                             P        \n         O                           O         \n          N                         N          \n           M                       M           \n            L                     L            \n             K                   K             \n              J                 J              \n               I               I               \n                H             H                \n                 G           G                 \n                  F         F                  \n                   E       E                   \n                    D     D                    \n                     C   C                     \n                      B B                      \n                       A                       \n")
-let _ = dict.Add( 'Y' , "                        A                        \n                       B B                       \n                      C   C                      \n                     D     D                     \n                    E       E                    \n                   F         F                   \n                  G           G                  \n                 H             H                 \n                I               I                \n               J                 J               \n              K                   K              \n             L                     L             \n            M                       M            \n           N                         N           \n          O                           O          \n         P                             P         \n        Q                               Q        \n       R                                 R       \n      S                                   S      \n     T                                     T     \n    U                                       U    \n   V                                         V   \n  W                                           W  \n X                                             X \nY                                               Y\n X                                             X \n  W                                           W  \n   V                                         V   \n    U                                       U    \n     T                                     T     \n      S                                   S      \n       R                                 R       \n        Q                               Q        \n         P                             P         \n          O                           O          \n           N                         N           \n            M                       M            \n             L                     L             \n              K                   K              \n               J                 J               \n                I               I                \n                 H             H                 \n                  G           G                  \n                   F         F                   \n                    E       E                    \n                     D     D                     \n                      C   C                      \n                       B B                       \n                        A                        \n")
-let _ = dict.Add( 'Z' , "                         A                         \n                        B B                        \n                       C   C                       \n                      D     D                      \n                     E       E                     \n                    F         F                    \n                   G           G                   \n                  H             H                  \n                 I               I                 \n                J                 J                \n               K                   K               \n              L                     L              \n             M                       M             \n            N                         N            \n           O                           O           \n          P                             P          \n         Q                               Q         \n        R                                 R        \n       S                                   S       \n      T                                     T      \n     U                                       U     \n    V                                         V    \n   W                                           W   \n  X                                             X  \n Y                                               Y \nZ                                                 Z\n Y                                               Y \n  X                                             X  \n   W                                           W   \n    V                                         V    \n     U                                       U     \n      T                                     T      \n       S                                   S       \n        R                                 R        \n         Q                               Q         \n          P                             P          \n           O                           O           \n            N                         N            \n             M                       M             \n              L                     L              \n               K                   K               \n                J                 J                \n                 I               I                 \n                  H             H                  \n                   G           G                   \n                    F         F                    \n                     E       E                     \n                      D     D                      \n                       C   C                       \n                        B B                        \n                         A                         \n")
+let _ = dict.Add( 'A' , "A")
+let _ = dict.Add( 'B' , " A 
+B B
+ A ")
+let _ = dict.Add( 'C' , "  A  
+ B B 
+C   C
+ B B 
+  A  ")
+let _ = dict.Add( 'D' , "   A   
+  B B  
+ C   C 
+D     D
+ C   C 
+  B B  
+   A   ")
+let _ = dict.Add( 'E' , "    A    
+   B B   
+  C   C  
+ D     D 
+E       E
+ D     D 
+  C   C  
+   B B   
+    A    ")
+let _ = dict.Add( 'F' , "     A     
+    B B    
+   C   C   
+  D     D  
+ E       E 
+F         F
+ E       E 
+  D     D  
+   C   C   
+    B B    
+     A     ")
+let _ = dict.Add( 'G' , "      A      
+     B B     
+    C   C    
+   D     D   
+  E       E  
+ F         F 
+G           G
+ F         F 
+  E       E  
+   D     D   
+    C   C    
+     B B     
+      A      ")
+let _ = dict.Add( 'H' , "       A       
+      B B      
+     C   C     
+    D     D    
+   E       E   
+  F         F  
+ G           G 
+H             H
+ G           G 
+  F         F  
+   E       E   
+    D     D    
+     C   C     
+      B B      
+       A       ")
+let _ = dict.Add( 'I' , "        A        
+       B B       
+      C   C      
+     D     D     
+    E       E    
+   F         F   
+  G           G  
+ H             H 
+I               I
+ H             H 
+  G           G  
+   F         F   
+    E       E    
+     D     D     
+      C   C      
+       B B       
+        A        ")
+let _ = dict.Add( 'J' , "         A         
+        B B        
+       C   C       
+      D     D      
+     E       E     
+    F         F    
+   G           G   
+  H             H  
+ I               I 
+J                 J
+ I               I 
+  H             H  
+   G           G   
+    F         F    
+     E       E     
+      D     D      
+       C   C       
+        B B        
+         A         ")
+let _ = dict.Add( 'K' , "          A          
+         B B         
+        C   C        
+       D     D       
+      E       E      
+     F         F     
+    G           G    
+   H             H   
+  I               I  
+ J                 J 
+K                   K
+ J                 J 
+  I               I  
+   H             H   
+    G           G    
+     F         F     
+      E       E      
+       D     D       
+        C   C        
+         B B         
+          A          ")
+let _ = dict.Add( 'L' , "           A           
+          B B          
+         C   C         
+        D     D        
+       E       E       
+      F         F      
+     G           G     
+    H             H    
+   I               I   
+  J                 J  
+ K                   K 
+L                     L
+ K                   K 
+  J                 J  
+   I               I   
+    H             H    
+     G           G     
+      F         F      
+       E       E       
+        D     D        
+         C   C         
+          B B          
+           A           ")
+let _ = dict.Add( 'M' , "            A            
+           B B           
+          C   C          
+         D     D         
+        E       E        
+       F         F       
+      G           G      
+     H             H     
+    I               I    
+   J                 J   
+  K                   K  
+ L                     L 
+M                       M
+ L                     L 
+  K                   K  
+   J                 J   
+    I               I    
+     H             H     
+      G           G      
+       F         F       
+        E       E        
+         D     D         
+          C   C          
+           B B           
+            A            ")
+let _ = dict.Add( 'N' , "             A             
+            B B            
+           C   C           
+          D     D          
+         E       E         
+        F         F        
+       G           G       
+      H             H      
+     I               I     
+    J                 J    
+   K                   K   
+  L                     L  
+ M                       M 
+N                         N
+ M                       M 
+  L                     L  
+   K                   K   
+    J                 J    
+     I               I     
+      H             H      
+       G           G       
+        F         F        
+         E       E         
+          D     D          
+           C   C           
+            B B            
+             A             ")
+let _ = dict.Add( 'O' , "              A              
+             B B             
+            C   C            
+           D     D           
+          E       E          
+         F         F         
+        G           G        
+       H             H       
+      I               I      
+     J                 J     
+    K                   K    
+   L                     L   
+  M                       M  
+ N                         N 
+O                           O
+ N                         N 
+  M                       M  
+   L                     L   
+    K                   K    
+     J                 J     
+      I               I      
+       H             H       
+        G           G        
+         F         F         
+          E       E          
+           D     D           
+            C   C            
+             B B             
+              A              ")
+let _ = dict.Add( 'P' , "               A               
+              B B              
+             C   C             
+            D     D            
+           E       E           
+          F         F          
+         G           G         
+        H             H        
+       I               I       
+      J                 J      
+     K                   K     
+    L                     L    
+   M                       M   
+  N                         N  
+ O                           O 
+P                             P
+ O                           O 
+  N                         N  
+   M                       M   
+    L                     L    
+     K                   K     
+      J                 J      
+       I               I       
+        H             H        
+         G           G         
+          F         F          
+           E       E           
+            D     D            
+             C   C             
+              B B              
+               A               ")
+let _ = dict.Add( 'Q' , "                A                
+               B B               
+              C   C              
+             D     D             
+            E       E            
+           F         F           
+          G           G          
+         H             H         
+        I               I        
+       J                 J       
+      K                   K      
+     L                     L     
+    M                       M    
+   N                         N   
+  O                           O  
+ P                             P 
+Q                               Q
+ P                             P 
+  O                           O  
+   N                         N   
+    M                       M    
+     L                     L     
+      K                   K      
+       J                 J       
+        I               I        
+         H             H         
+          G           G          
+           F         F           
+            E       E            
+             D     D             
+              C   C              
+               B B               
+                A                ")
+let _ = dict.Add( 'R' , "                 A                 
+                B B                
+               C   C               
+              D     D              
+             E       E             
+            F         F            
+           G           G           
+          H             H          
+         I               I         
+        J                 J        
+       K                   K       
+      L                     L      
+     M                       M     
+    N                         N    
+   O                           O   
+  P                             P  
+ Q                               Q 
+R                                 R
+ Q                               Q 
+  P                             P  
+   O                           O   
+    N                         N    
+     M                       M     
+      L                     L      
+       K                   K       
+        J                 J        
+         I               I         
+          H             H          
+           G           G           
+            F         F            
+             E       E             
+              D     D              
+               C   C               
+                B B                
+                 A                 ")
+let _ = dict.Add( 'S' , "                  A                  
+                 B B                 
+                C   C                
+               D     D               
+              E       E              
+             F         F             
+            G           G            
+           H             H           
+          I               I          
+         J                 J         
+        K                   K        
+       L                     L       
+      M                       M      
+     N                         N     
+    O                           O    
+   P                             P   
+  Q                               Q  
+ R                                 R 
+S                                   S
+ R                                 R 
+  Q                               Q  
+   P                             P   
+    O                           O    
+     N                         N     
+      M                       M      
+       L                     L       
+        K                   K        
+         J                 J         
+          I               I          
+           H             H           
+            G           G            
+             F         F             
+              E       E              
+               D     D               
+                C   C                
+                 B B                 
+                  A                  ")
+let _ = dict.Add( 'T' , "                   A                   
+                  B B                  
+                 C   C                 
+                D     D                
+               E       E               
+              F         F              
+             G           G             
+            H             H            
+           I               I           
+          J                 J          
+         K                   K         
+        L                     L        
+       M                       M       
+      N                         N      
+     O                           O     
+    P                             P    
+   Q                               Q   
+  R                                 R  
+ S                                   S 
+T                                     T
+ S                                   S 
+  R                                 R  
+   Q                               Q   
+    P                             P    
+     O                           O     
+      N                         N      
+       M                       M       
+        L                     L        
+         K                   K         
+          J                 J          
+           I               I           
+            H             H            
+             G           G             
+              F         F              
+               E       E               
+                D     D                
+                 C   C                 
+                  B B                  
+                   A                   ")
+let _ = dict.Add( 'U' , "                    A                    
+                   B B                   
+                  C   C                  
+                 D     D                 
+                E       E                
+               F         F               
+              G           G              
+             H             H             
+            I               I            
+           J                 J           
+          K                   K          
+         L                     L         
+        M                       M        
+       N                         N       
+      O                           O      
+     P                             P     
+    Q                               Q    
+   R                                 R   
+  S                                   S  
+ T                                     T 
+U                                       U
+ T                                     T 
+  S                                   S  
+   R                                 R   
+    Q                               Q    
+     P                             P     
+      O                           O      
+       N                         N       
+        M                       M        
+         L                     L         
+          K                   K          
+           J                 J           
+            I               I            
+             H             H             
+              G           G              
+               F         F               
+                E       E                
+                 D     D                 
+                  C   C                  
+                   B B                   
+                    A                    ")
+let _ = dict.Add( 'V' , "                     A                     
+                    B B                    
+                   C   C                   
+                  D     D                  
+                 E       E                 
+                F         F                
+               G           G               
+              H             H              
+             I               I             
+            J                 J            
+           K                   K           
+          L                     L          
+         M                       M         
+        N                         N        
+       O                           O       
+      P                             P      
+     Q                               Q     
+    R                                 R    
+   S                                   S   
+  T                                     T  
+ U                                       U 
+V                                         V
+ U                                       U 
+  T                                     T  
+   S                                   S   
+    R                                 R    
+     Q                               Q     
+      P                             P      
+       O                           O       
+        N                         N        
+         M                       M         
+          L                     L          
+           K                   K           
+            J                 J            
+             I               I             
+              H             H              
+               G           G               
+                F         F                
+                 E       E                 
+                  D     D                  
+                   C   C                   
+                    B B                    
+                     A                     ")
+let _ = dict.Add( 'W' , "                      A                      
+                     B B                     
+                    C   C                    
+                   D     D                   
+                  E       E                  
+                 F         F                 
+                G           G                
+               H             H               
+              I               I              
+             J                 J             
+            K                   K            
+           L                     L           
+          M                       M          
+         N                         N         
+        O                           O        
+       P                             P       
+      Q                               Q      
+     R                                 R     
+    S                                   S    
+   T                                     T   
+  U                                       U  
+ V                                         V 
+W                                           W
+ V                                         V 
+  U                                       U  
+   T                                     T   
+    S                                   S    
+     R                                 R     
+      Q                               Q      
+       P                             P       
+        O                           O        
+         N                         N         
+          M                       M          
+           L                     L           
+            K                   K            
+             J                 J             
+              I               I              
+               H             H               
+                G           G                
+                 F         F                 
+                  E       E                  
+                   D     D                   
+                    C   C                    
+                     B B                     
+                      A                      ")
+let _ = dict.Add( 'X' , "                       A                       
+                      B B                      
+                     C   C                     
+                    D     D                    
+                   E       E                   
+                  F         F                  
+                 G           G                 
+                H             H                
+               I               I               
+              J                 J              
+             K                   K             
+            L                     L            
+           M                       M           
+          N                         N          
+         O                           O         
+        P                             P        
+       Q                               Q       
+      R                                 R      
+     S                                   S     
+    T                                     T    
+   U                                       U   
+  V                                         V  
+ W                                           W 
+X                                             X
+ W                                           W 
+  V                                         V  
+   U                                       U   
+    T                                     T    
+     S                                   S     
+      R                                 R      
+       Q                               Q       
+        P                             P        
+         O                           O         
+          N                         N          
+           M                       M           
+            L                     L            
+             K                   K             
+              J                 J              
+               I               I               
+                H             H                
+                 G           G                 
+                  F         F                  
+                   E       E                   
+                    D     D                    
+                     C   C                     
+                      B B                      
+                       A                       ")
+let _ = dict.Add( 'Y' , "                        A                        
+                       B B                       
+                      C   C                      
+                     D     D                     
+                    E       E                    
+                   F         F                   
+                  G           G                  
+                 H             H                 
+                I               I                
+               J                 J               
+              K                   K              
+             L                     L             
+            M                       M            
+           N                         N           
+          O                           O          
+         P                             P         
+        Q                               Q        
+       R                                 R       
+      S                                   S      
+     T                                     T     
+    U                                       U    
+   V                                         V   
+  W                                           W  
+ X                                             X 
+Y                                               Y
+ X                                             X 
+  W                                           W  
+   V                                         V   
+    U                                       U    
+     T                                     T     
+      S                                   S      
+       R                                 R       
+        Q                               Q        
+         P                             P         
+          O                           O          
+           N                         N           
+            M                       M            
+             L                     L             
+              K                   K              
+               J                 J               
+                I               I                
+                 H             H                 
+                  G           G                  
+                   F         F                   
+                    E       E                    
+                     D     D                     
+                      C   C                      
+                       B B                       
+                        A                        ")
+let _ = dict.Add( 'Z' , "                         A                         
+                        B B                        
+                       C   C                       
+                      D     D                      
+                     E       E                     
+                    F         F                    
+                   G           G                   
+                  H             H                  
+                 I               I                 
+                J                 J                
+               K                   K               
+              L                     L              
+             M                       M             
+            N                         N            
+           O                           O           
+          P                             P          
+         Q                               Q         
+        R                                 R        
+       S                                   S       
+      T                                     T      
+     U                                       U     
+    V                                         V    
+   W                                           W   
+  X                                             X  
+ Y                                               Y 
+Z                                                 Z
+ Y                                               Y 
+  X                                             X  
+   W                                           W   
+    V                                         V    
+     U                                       U     
+      T                                     T      
+       S                                   S       
+        R                                 R        
+         Q                               Q         
+          P                             P          
+           O                           O           
+            N                         N            
+             M                       M             
+              L                     L              
+               K                   K               
+                J                 J                
+                 I               I                 
+                  H             H                  
+                   G           G                   
+                    F         F                    
+                     E       E                     
+                      D     D                      
+                       C   C                       
+                        B B                        
+                         A                         ")

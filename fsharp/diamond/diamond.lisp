@@ -89,8 +89,7 @@
   (multiple-value-bind (pts mx my) (diamond n) 
     (format t "pts ~%" pts)
     (format t "~%")
-    (loop for y from 0 to my do 
-      (format t "~%")
+    (loop for y from 0 to my do      
       (loop for x from 0 to (* 2 mx) do 
         (labels ((is-in (p q xs)
                           (cond 
@@ -107,7 +106,11 @@
               (t (format *stream* " ")
                  (format t " "
                  ))))))
-      (format *stream* "\\n"))))
+      (when (not (= y my))
+        (format *stream* "~%")    
+        (format t "~%"))  
+      ;;(format *stream* "\\n")
+          )))
 
 
 
