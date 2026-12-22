@@ -123,8 +123,9 @@ let tracePathBetween (v1: 'a) (v2: 'a) (tree: Graph<'a>) : ('a list) option =
 
     if List.contains v1 names && List.contains v2 names then 
            scan v1 []
-           Some foundPath 
+           Some (List.rev foundPath)
     else None
+
 
 
 
