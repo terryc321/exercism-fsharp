@@ -1,182 +1,126 @@
 //module TwoBucket
 
-// TODO: implement this module
-// let ``Measure using bucket one of size 3 and bucket two of size 5 - start with bucket one`` () =
-// let bucketOne = 3
-// let bucketTwo = 5
-// let goal = 1
-// let startBucket = Bucket.One
-// let expected = { Moves = 4; GoalBucket = Bucket.One; OtherBucket = 5 }
-// measure bucketOne bucketTwo goal startBucket |> should equal expected
+open System
 
 type Bucket = 
     | One 
     | Two
 
-type Result = { Moves : int ; GoalBucket : Bucket ; OtherBucket : int }
+type Move = 
+   | PourAtoB
+   | PourBtoA
+   | FillA
+   | FillB
+   | EmptyA
+   | EmptyB
 
-// path - list of (a,b)  
-// a being bucket one , b being bucket two amount <ints>
-// seen 
-// breadth first give shortest path possible
+type Result = { Moves : int 
+                GoalBucket : Bucket 
+                OtherBucket : int }
 
-// empty a bucket , how much left in original bucket ? 
-// pour empty bucket into another bucket - fine 
-// we can have an 'overfull' bucket carrying more than bucket can carry !
-// pourIntoA 52 5 3 5 -> (52,5) 
+type PuzzleData = { Alim : int 
+                    Blim : int 
+                    StartBucket : Bucket
+                    Goal : int }
 
-// pour bucket b into bucket a
-let pourBIntoA a alim b blim = 
-    let tot = a + b    
-    let inA = min tot alim
-    let inB = if tot > alim then tot - alim else 0 
-    inA , inB
+[<CustomEquality; CustomComparison>]
+type State =
+    { A: int
+      B: int      
+      Path: Move list } // ignored in equality/comparison
 
-// pour bucket a into bucket b
-let pourAIntoB a alim b blim = 
-    let tot = a + b    
-    let inA = if tot > alim then tot - alim else 0 
-    let inB = min tot alim
-    inA , inB
+    override this.Equals(obj) =
+        match obj with
+        | :? State as other -> this.A = other.A && this.B = other.B
+        | _ -> false
 
-// empty a bucket completely leaving other bucket unchanged
-let emptyA a alim b blim = 0 , b
-let emptyB a lim b blim = a , 0 
+    override this.GetHashCode() = HashCode.Combine(this.A, this.B)
 
-// fill a bucket from a tap leaving other bucket unchanged 
-let fillA a alim b blim = alim , b
-let fillB a alim b blim = a , blim 
+    interface IComparable with
+        member this.CompareTo(obj) =
+            match obj with
+            | :? State as other -> (this :> IComparable<State>).CompareTo(other)
+            | _ -> invalidArg "obj" "Cannot compare"
 
-let nextStates (alim : int) (blim : int) (pr : int * int) = 
-    let a , b = pr
-    List.map (fun f -> f a alim b blim)
-         [ pourAIntoB ; pourBIntoA ; emptyA ; emptyB ; fillA ; fillB ]
+    interface IComparable<State> with
+        member this.CompareTo(other) =
+            match compare this.A other.A with
+            | 0 -> compare this.B other.B
+            | c -> c
 
-// if we wanted to distinguish between actions taken with specific bucket
-let bucketActA (alim : int) (blim : int) (pr : int * int) = 
-    let a , b = pr     
-    List.map (fun f -> f a alim b blim)
-         [ pourAIntoB ; emptyA ; fillA ]
+exception GoalFoundException of State 
 
-let bucketActB (alim : int) (blim : int) (pr : int * int) = 
-    let a , b = pr     
-    List.map (fun f -> f a alim b blim)
-         [ pourBIntoA ; emptyB ; fillB ]
+let rec brute (states: Set<State>) 
+              (seen: Set<State>) 
+              (todo : Set<State>) 
+              (con : PuzzleData) : State option = 
 
-// may not arrive at initial starting bucket empty and other bucket full
-// need to filter this out ?
-let filterOut (startBucket : Bucket) (buckets : (int * int) list) : (int * int) list =
-    let keep (pr : int * int) : bool = 
-        let a , b = pr 
-        match startBucket with
-        | Bucket.One -> not (a = 0)
-        | Bucket.Two -> not (b = 0)
-    buckets |> List.filter keep
+   let pourAtoB  (s:State) : State = 
+      let a2 = 0
+      let b2 = s.A + s.B
+      if b2 <= con.Blim then 
+         { s with A = a2 ; B = b2 ; Path = PourAtoB :: s.Path }
+      else 
+         let a3 = b2 - con.Blim
+         let b3 = con.Blim 
+         { s with A = a3 ; B = b3 ; Path = PourAtoB :: s.Path }
 
-let filtered = filterOut Bucket.One [(0,3) ; (4,5)]
+   let pourBtoA (s:State) : State = 
+      let a2 = s.A + s.B
+      let b2 = 0
+      if a2 <= con.Alim then 
+         { s with A = a2 ; B = b2 ; Path = PourBtoA :: s.Path }
+      else 
+         let a3 = con.Alim
+         let b3 = a2 - con.Alim 
+         { s with A = a3 ; B = b3 ; Path = PourBtoA :: s.Path }
 
+   let emptyA (s:State) : State = 
+      { s with A = 0 ; B = s.B ; Path = EmptyA :: s.Path }
 
-        
-let describe (b : Bucket) : string =
-    match b with
-    | Bucket.One -> "first bucket"
-    | Bucket.Two -> "second bucket"        
+   let emptyB (s:State) : State = 
+      { s with A = s.A ; B = 0 ; Path = EmptyB :: s.Path }
 
-//describe Bucket.One
-//describe Bucket.Two        
+   let fillA (s:State) : State = 
+      { s with A = con.Alim ; B = s.B ; Path = FillA :: s.Path }
 
-let filterDups (buckets : (int * int) list) : (int * int) list = 
-    let rec foo xs acc = 
-        match xs with 
-            | [] -> acc 
-            | hd :: tl -> if List.contains hd tl then 
-                            foo tl acc
-                           else 
-                             foo tl (hd :: acc)
-    foo buckets [] 
+   let fillB (s:State) : State = 
+      { s with A = s.A ; B = con.Blim ; Path = FillB :: s.Path }
 
-// want newly created buckets to not be in originals list
-let filterOrigs (origs : (int * int) list) (buckets : (int * int) list)  : (int * int) list = 
-    let rec foo xs acc = 
-        match xs with 
-            | [] -> acc 
-            | hd :: tl -> if List.contains hd origs then 
-                            foo tl acc
-                           else 
-                             foo tl (hd :: acc)
-    foo buckets [] 
+   let isBadState x = 
+      match con.StartBucket with 
+      | One -> x.A = 0 && x.B = con.Blim 
+      | Two -> x.B = 0 && x.A = con.Alim
 
-
-
-// nextFn 
-// make function have max size limits bucketOne bucketTwo
-// take a bucket pair (a,b) and generate all reachable states
-// let nextFn = (fun pr -> nextStates bucketOne bucketTwo pr)
-// let filterO = (fun xs -> filterOut startBucket xs)
-
-// either dups contains solution , it has intermediary results or its empty 
-// in which case no     
-
-// for a given list of buckets 
-let measure (bucketOne : int) (bucketTwo : int) (goal : int) (startBucket : Bucket) =  
-    let rec foo (buckets : (int * int) list) prev (depth : int) = 
-        let dups = buckets 
-                   |> List.map (fun pr -> nextStates bucketOne bucketTwo pr)
-                   |> List.concat
-                   |> filterOut startBucket 
-                   |> filterDups
-                   |> (fun xs -> filterOrigs (buckets @ prev) xs)
-        dups
-        // match dups with 
-        //     | [] -> filterDups (buckets @ prev)
-        //     | _  -> foo dups (buckets @ prev) (depth + 1)
-    let depth = 1
-    match startBucket with
-        | Bucket.One -> foo (bucketActA bucketOne bucketTwo (bucketOne,bucketTwo)) [] depth
-        | Bucket.Two -> foo (bucketActB bucketOne bucketTwo (bucketOne,bucketTwo)) [] depth
+   let isGoalState x = x.A = con.Goal || x.B = con.Goal
+   
+   if Set.isEmpty states then 
+      if Set.isEmpty todo then None 
+      else brute todo (Set.union states seen) (Set []) con
+   else 
+      let x = Set.minElement states
+      let rest = Set.remove x states
+      // only six states generated per input state
+      let reach = List.map (fun f -> f x) [pourAtoB ; pourBtoA ; emptyA ; emptyB ; fillA ; fillB ]
+                  |> List.filter (fun y -> not (isBadState y))
+                  |> List.filter (fun y -> not (Set.contains y seen))
+                  |> List.filter (fun y -> not (Set.contains y todo))
+                  |> List.filter (fun y -> if isGoalState y then raise (GoalFoundException y) else true)
+      brute rest seen (Set.union (Set.ofList reach) todo) con
+      
 
 
-(* 
-b1 : int ---- bucket one 
-b2 : int ---- bucket two 
-g : int  ---- goal 
-s : int  ---- start bucket 
-bs : (int * int) list -- buckets 
+let measure (bucketOne : int) 
+            (bucketTwo : int) 
+            (goal : int) 
+            (startBucket : Bucket) : State option = 
+   let states = Set.ofList [{A = 0 ; B = 0; Path = []}]
+   let seen = Set []
+   let todo = Set []
+   let con = { Alim = bucketOne
+               Blim = bucketTwo
+               StartBucket = startBucket
+               Goal = goal }
+   brute states seen todo con
 
-pr (int * int) --- pair of buckets (A,B) like (3,5)  represent { 3 in A}  { 5 in B}
-
-assuming we start with (0,0)
-*)
-// 3 5 g=1 s=One 
-let nextRound b1 b2 g s bs = 
-        let dups = bs 
-                   |> List.map (fun pr -> nextStates b1 b2 pr)
-                   |> List.concat
-                   |> filterOut s 
-                   |> filterDups                   
-        dups
-
-(*
-nextRound 3 5 1 One [(0,0)]
-nextRound 3 5 1 One [(3,0)]
-nextRound 3 5 1 One [(3,5);(3,0)]
-nextRound 3 5 1 One [(3,5);(3,0);(5,3)]
-nextRound 3 5 1 One [(5, 5); (3, 3); (5, 0); (3, 5); (5, 3); (3, 0)]
-nextRound 3 5 1 One [(5, 5); (3, 3); (5, 0); (3, 5); (5, 3); (3, 0)]
-nextRound 3 5 1 One [(3, 5); (3, 0); (5, 5); (3, 3); (5, 0); (5, 3); (3, 2); (2, 3); (3, 7);
-   (7, 3)]
-nextRound 3 5 1 One [(7, 5); (3, 3); (7, 0); (3, 7); (7, 3); (3, 5); (3, 0); (2, 5); (2, 0);
-   (3, 2); (2, 3); (5, 5); (5, 0); (5, 3)]
-*)
-
-
-        
-let demo = 
-    let bucketOne = 3
-    let bucketTwo = 5
-    let goal = 2 
-    let startBucket = Bucket.One
-    measure bucketOne bucketTwo goal startBucket
-
-
-
+   
